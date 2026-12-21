@@ -1,0 +1,16 @@
+import pandas as pd
+
+data = {
+    "OrderID": [101, 102, 103, 104, 105],
+    "City": ["Mumbai", "Pune", "Mumbai", "Nashik", "Pune"],
+    "Product": ["Laptop", "Mouse", "Keyboard", "Laptop", "Mouse"],
+    "Quantity": [2, 5, 3, 1, 4],
+    "UnitPrice": [45000, 500, 1200, 45000, 500],
+}
+
+df = pd.DataFrame(data)
+df["Revenue"] = df["Quantity"] * df["UnitPrice"]
+
+print(df)
+print("Total revenue:", df["Revenue"].sum())
+print("Total Orders:", len(df))
